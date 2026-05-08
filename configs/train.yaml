@@ -1,0 +1,33 @@
+defaults:
+  - data: wind_5s
+  - model: mlp
+  - loss: custom_dilate
+  - _self_
+
+# 全局变量
+project: "plc_5s"
+version: "4 feature 128 4"
+rand_seed: 2024
+use_wandb: True
+use_earlystopping: True
+
+# 训练超参
+num_epochs: 40
+batch_size: 8192
+num_workers: 8
+save_interval: 10
+
+opt_type: 'RMSprop'
+learning_rate: 0.0002
+weight_decay: 0.001
+scheduler: 'RLROP'
+step_size: [50, 80]
+
+# 预训练模型路径
+resume_model: null
+pre_model: null
+
+# 🌟 Hydra 自动将工作目录重定向到你的绝对路径
+hydra:
+  run:
+    dir: /home/bingxing2/home/scx9kwi/2026/PLC/output/${project}/${version}/

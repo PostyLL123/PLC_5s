@@ -1,0 +1,17 @@
+# configs/loss/custom_dilate.yaml
+
+# 告诉 Hydra 去哪里找这个类
+_target_: utils.loss_func.custom_loss_dilate
+
+# 下面是该类的 __init__ 接收的参数
+r_mse: 1.0
+r_asym: 2.0
+r_dilate: 3.0
+range_min: 3.0
+range_max: 15.5
+temperature: 2.0
+device: "cuda:0"
+
+# ⚠️ 注意：你的 custom_loss_dilate.__init__ 还需要一个 `y_scaler` 参数。
+# 因为 y_scaler 是在 Python 运行时从硬盘加载的实例化对象，无法写死在 YAML 里。
+# 我们稍后会在 train.py 中利用 Hydra 的特性动态传给它。

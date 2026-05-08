@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+*.log
+*.tmp
+
+# Python 虚拟环境
+.venv/
+venv/
+env/
+
+# 大数据文件
+*.nc
+*.grib
+*.grb
+*.idx
+*.zarr/
+*.zip
+*.tar
+*.tar.gz
+
+# 系统文件
+.DS_Store
+Thumbs.db:
+
+# IDE
+.vscode/
+.idea/
+
+# 密钥配置
+.ecmwfapirc
+.env
+config_private.yaml

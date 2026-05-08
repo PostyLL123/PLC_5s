@@ -1,0 +1,21 @@
+defaults:
+  - data: wind_5s
+  - model: mlp
+  - _self_
+
+project: "plc_5s"
+version: "4 feature"
+rand_seed: 2024
+
+# 测试专用的超参数
+batch_size: 512
+num_workers: 8
+
+# ⚠️ 注意：下面这两个路径，请替换为你刚才训练成功后，生成的 outputs 目录下的真实路径！
+eval_model: '/home/bingxing2/home/scx9kwi/2026/PLC/output/plc_5s/${version}/best_model/best_model.pth'
+normalizer_dir: '/home/bingxing2/home/scx9kwi/2026/PLC/output/plc_5s/${version}/normalizer'
+
+hydra:
+  run:
+    # 独立的测试结果输出目录
+    dir: /home/bingxing2/home/scx9kwi/2026/PLC/output/${project}/${version}/
